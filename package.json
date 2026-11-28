@@ -1,0 +1,13 @@
+{
+  "name": "pixel-art-cloth-physics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2D Verlet cloth & cape physics rendered as crisp pixel art",
+  "scripts": {
+    "test": "node tools/test.mjs",
+    "images": "node tools/render-readme.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

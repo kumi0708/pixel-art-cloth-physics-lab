@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Pixel Cape Lab — 2D Verlet Cloth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Pixel Cape Lab <small>2D Verlet cloth → crisp pixel art</small></h1>
+  </header>
+
+  <main>
+    <div id="stage"><canvas id="screen" width="320" height="180"></canvas></div>
+
+    <section id="panel">
+      <div class="keys">
+        <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> 走る run</span>
+        <span><kbd>Space</kbd> / <kbd>↑</kbd> ジャンプ jump</span>
+        <span><kbd>W</kbd> 風→ wind</span>
+        <span><kbd>Q</kbd> ←風 wind</span>
+      </div>
+      <div class="toggles">
+        <button data-k="debug" title="1">1 デバッグ表示<br><small>points &amp; links</small></button>
+        <button data-k="outline" title="2">2 アウトライン<br><small id="outline-mode">selout</small></button>
+        <button data-k="uv" title="3">3 UVチェッカー<br><small>texture mapping</small></button>
+        <button data-k="rigid" title="4">4 固定マント<br><small>rigid cape</small></button>
+        <button data-k="autoGust" title="5">5 自動の突風<br><small>auto gusts</small></button>
+        <button data-k="slow" title="6">6 スロー<br><small>slow-mo ×0.25</small></button>
+        <button data-k="shading" title="7" class="on">7 シェーディング<br><small>shading</small></button>
+      </div>
+      <div id="stats"></div>
+    </section>
+
+    <div id="touch">
+      <button data-t="left">◀</button>
+      <button data-t="right">▶</button>
+      <button data-t="windR">風</button>
+      <button data-t="jump">▲</button>
+    </div>
+  </main>
+
+  <footer>
+    Verlet integration + distance constraints, pixel-snapped and textured with inverse bilinear mapping.
+    Based on the technique described in
+    <a href="https://www.spritecook.ai/blog/2d-cape-cloth-physics-verlet-pixel-art">“2D cape &amp; cloth physics with Verlet”</a>.
+    · <a href="https://github.com/kumi0708/pixel-art-cloth-physics-lab">GitHub</a>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

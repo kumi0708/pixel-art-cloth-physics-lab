@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="ui-monospace,Menlo,monospace" font-size="14">
+  <rect width="720" height="320" rx="10" fill="#1d1b3f"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f3e4c4"/></marker>
+  <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffa300"/></marker></defs>
+  <text x="24" y="34" fill="#ffb27a" font-size="17">Verlet step — velocity is never stored</text>
+  <circle cx="90" cy="110" r="9" fill="#5f574f"/><text x="60" y="88" fill="#a99ac9">old</text>
+  <circle cx="250" cy="130" r="9" fill="#f3e4c4"/><text x="226" y="108" fill="#f3e4c4">pos</text>
+  <line x1="100" y1="112" x2="238" y2="129" stroke="#a99ac9" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="130" y="152" fill="#a99ac9">v = pos − old</text>
+  <line x1="262" y1="132" x2="400" y2="149" stroke="#f3e4c4" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="410" y1="150" x2="440" y2="210" stroke="#ffa300" stroke-width="2" marker-end="url(#g)"/>
+  <text x="452" y="196" fill="#ffa300">+ a·dt²</text>
+  <circle cx="444" cy="222" r="9" fill="#e2603a"/><text x="462" y="232" fill="#e2603a">next</text>
+  <text x="24" y="262" fill="#f3e4c4">next = pos + (pos − old) + a·dt²     (dt = 1/120 s, fixed)</text>
+  <text x="24" y="284" fill="#a99ac9">a.x = drag·(wind·air − v.x/dt) + push.x·air</text><text x="24" y="304" fill="#a99ac9">a.y = gravity − drag·v.y/dt + push.y·air</text>
+  <text x="500" y="80" fill="#29adff">Moving a point in the</text>
+  <text x="500" y="98" fill="#29adff">constraint solver also</text>
+  <text x="500" y="116" fill="#29adff">changes its velocity —</text>
+  <text x="500" y="134" fill="#29adff">for free.</text>
+</svg>
